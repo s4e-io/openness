@@ -33,10 +33,16 @@
   <a href="#-contributing">Contributing</a>
 </p>
 
-**openness** finds the vulnerabilities on your Linux and Windows servers by reading what is really installed, matching it against each vendor's own security data and comparing versions the way the vendor's package manager does. Every finding says what is affected, which rule applies, which version fixes it and which evidence it is based on.
+**openness** is an agentless, credentialed vulnerability scanner for Linux and Windows servers. It finds vulnerabilities by reading what is really installed, matching it against each vendor's own security data and comparing versions the way the vendor's package manager does. Every finding says what is affected, which rule applies, which version fixes it and which evidence it is based on.
 
 > [!IMPORTANT]
 > **Beta.** Interfaces, file formats and coverage may still change.
+
+<p align="center">
+  <img src="static/openness-updates.png" alt="openness Desktop: two updates to install, each with its command, the installed and fixed version and the CVEs it closes" width="800">
+  <br>
+  <sub>openness Desktop: what to update, the command, and the CVEs it closes.</sub>
+</p>
 
 ---
 
@@ -50,6 +56,16 @@
 - **No false all-clear.** A host whose packages could not be read, or whose distribution has no data, is reported as a coverage gap, never as clean.
 - **Machine-readable findings.** JSON with the reasons and evidence of every result, for people, pipelines and AI agents.
 - **Works offline.** Vulnerability data and licenses can be loaded from files on air-gapped networks.
+
+## 🔓 What is open source
+
+| Part | License | Source |
+|---|---|---|
+| Collector: reads the host | Apache 2.0 | [openness-collector](https://github.com/s4e-io/openness-collector) |
+| Resolver: decides what is vulnerable | Apache 2.0 | [openness-resolver](https://github.com/s4e-io/openness-resolver) |
+| openness Desktop: the app with the web UI | Proprietary, free for up to 20 servers | Not public |
+
+The two command line tools do a complete scan on their own, without the app, an account or an API key. The app runs the same two tools and adds the list of servers, the fixes and the reports.
 
 ## 📥 Install
 
@@ -158,6 +174,7 @@ Comparing counts with another scanner? Switch the scan to `cvss` first: the seve
 
 Bug reports, test environments, wrong or missed findings, new platforms and new data sources are all welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md); the collector, the resolver and the application catalog have their own guides and issue forms.
 
+- **First contribution:** pick a [good first issue](https://github.com/search?q=repo%3As4e-io%2Fopenness-collector+repo%3As4e-io%2Fopenness-resolver+repo%3As4e-io%2Fopenness-app-mapper+label%3A%22good+first+issue%22+state%3Aopen&type=issues). Many need only a Linux container or a Windows PC, no Go.
 - **Bugs and wrong findings:** open an issue in the project it belongs to.
 - **Security vulnerabilities:** report them privately, see [SECURITY.md](SECURITY.md).
 - **Ideas, research and datasets:** [Dr. Onur AKTAS](https://www.linkedin.com/in/dr-onur-aktas/), [onur@s4e.io](mailto:onur@s4e.io).

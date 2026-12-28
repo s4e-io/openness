@@ -2,10 +2,11 @@
 
 Thank you for your interest in contributing.
 
-This repository is the project home: the README, the license, and the install scripts. The scanner itself lives in two repositories:
+This repository is the project home: the README, the license, and the install scripts. The scanner itself lives in three repositories:
 
 - [openness-collector](https://github.com/s4e-io/openness-collector) collects evidence on a host.
 - [openness-resolver](https://github.com/s4e-io/openness-resolver) turns that evidence into findings.
+- [openness-app-mapper](https://github.com/s4e-io/openness-app-mapper) maps Windows applications to NVD products. Report a missing or wrong application there; no code is needed.
 
 Code, feeds, and vulnerability decisions belong in those repositories. Use their contributing guides.
 
